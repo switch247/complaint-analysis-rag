@@ -73,17 +73,36 @@ python src/preprocessing/data_cleaning.py
 # Followed by embedding generation script (if applicable)
 ```
 
-#### 2. Run the Application
-Launch the chat interface.
+
+#### 2. Run the Gradio Chatbot Application
+Launch the interactive chat interface using Gradio:
 ```bash
 python app.py
 ```
 
+
+This will start a local web server and display a link in your terminal (e.g., http://127.0.0.1:7860/). Open this link in your browser to use the chatbot.
+
+#### Example Screenshot
+Below is a screenshot of the Gradio chatbot interface in action:
+
+![Gradio Chatbot Screenshot](docs/chatbot_screenshot.png)
+
+**Features:**
+- Type your question in the input box and click "Ask" or press Enter.
+- The AI-generated answer will appear, along with the source complaint excerpts used for the answer.
+- Click "Clear" to reset the conversation.
+
+**Troubleshooting:**
+- Ensure the vector store (ChromaDB) is present in the `vector_store/` directory. If not, run the embedding/indexing scripts first.
+- If you encounter model download issues, check your internet connection and available disk space.
+- For best results, use Python 3.8+ and install all dependencies from `requirements.txt`.
+
 ### Tasks
 - [x] **Task 1**: Exploratory Data Analysis and Data Preprocessing.
-- [ ] **Task 2**: Text Chunking, Embedding, and Vector Store Indexing.
-- [ ] **Task 3**: Building the RAG Core Logic and Evaluation.
-- [ ] **Task 4**: Creating an Interactive Chat Interface.
+- [x] **Task 2**: Text Chunking, Embedding, and Vector Store Indexing.
+- [x] **Task 3**: Building the RAG Core Logic and Evaluation.
+- [x] **Task 4**: Creating an Interactive Chat Interface.
 
 ### Technologies
 - **Python**
