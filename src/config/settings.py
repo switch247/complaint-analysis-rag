@@ -6,20 +6,25 @@ from pydantic_settings import BaseSettings
 
 
 class Settings(BaseSettings):
-    project_name: str = "Insurance Risk Analytics"
+    project_name: str = "Complaint Analysis RAG"
 
     # Base paths
     root_dir: Path = Path(__file__).resolve().parents[2]
     data_dir: Path = root_dir / "data"
     raw_data_dir: Path = data_dir / "raw"
     processed_data_dir: Path = data_dir / "processed"
+    vector_store_dir: Path = root_dir / "vector_store"
     outputs_dir: Path = root_dir / "outputs"
     figures_dir: Path = outputs_dir / "figures"
     reports_dir: Path = outputs_dir / "reports"
 
     # File names
-    raw_data_file: str = "MachineLearningRating_v3.txt"
-    processed_data_file: str = "insurance_clean.csv"
+    raw_data_file: str = "complaints.csv"
+    processed_data_file: str = "filtered_complaints.csv"
+    
+    # Model Config
+    embedding_model_name: str = "sentence-transformers/all-MiniLM-L6-v2"
+    llm_model_name: str = "google/flan-t5-base" # Lightweight for CPU
 
     @property
     def raw_data_path(self) -> Path:
